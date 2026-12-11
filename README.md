@@ -10,7 +10,7 @@ Safari (iPhone, iPad, Mac) needs an Xcode wrapper app built on a Mac and is not 
 
 ## What it does
 
-1. **Hold.** At document start it shows a loading overlay, then fades it out once the page is ready (at most 8 seconds).
+1. **Hold.** At document start it shows a loading overlay, then fades it out once the page is ready — typically about a 1-second delay, never more than 8 seconds.
 2. **Tap guard.** If content moves and a click or tap lands where something just moved (within 650 ms), PageHold blocks that tap and shows a short notice: "PageHold blocked that tap — the page moved. Tap again." Moves the user caused (opening a menu, expanding a section) are ignored for 500 ms after their own input. Scrolling is never blocked.
 
 How the tap guard detects movement:
