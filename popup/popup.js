@@ -1,28 +1,40 @@
 /**
- * PageHold — Popup Controller
+ * PageHold — Popup Controller v1.4
+ * Writes settings to extension storage; content scripts pick them up via storage.onChanged.
  */
 
-const toggle = document.getElementById('toggle');
+const api = (typeof browser !== 'undefined' && browser.storage) ? browser : chrome;
 
-// Load saved state
-chrome.storage.local.get(['pagehold_enabled'], (result) => {
-  const enabled = result.pagehold_enabled !== false; // Default to true
-  toggle.classList.toggle('active', enabled);
+const SWITCHES = [
+  { el: document.getElementById('toggle'), key: 'pagehold_enabled' },
+  { el: document.getElementById('guard-toggle'), key: 'pagehold_guard' }
+];
+
+function paint(el, on) {
+  el.classList.toggle('active', on);
+  el.setAttribute('aria-checked', on ? 'true' : 'false');
+}
+
+function getSettings(cb) {
+  const keys = SWITCHES.map((s) => s.key);
+  let done = false;
+  const finish = (res) => { if (!done) { done = true; cb(res || {}); } };
+  const maybe = api.storage.local.get(keys, finish);
+  if (maybe && typeof maybe.then === 'function') maybe.then(finish, () => finish({}));
+}
+
+getSettings((res) => {
+  SWITCHES.forEach(({ el, key }) => paint(el, res[key] !== false)); // default on
 });
 
-// Handle toggle click
-toggle.addEventListener('click', () => {
-  const isActive = toggle.classList.contains('active');
-  const newState = !isActive;
-  
-  toggle.classList.toggle('active', newState);
-  
-  // Save state
-  chrome.storage.local.set({ pagehold_enabled: newState });
-  
-  // Notify background script
-  chrome.runtime.sendMessage({
-    type: 'PAGEHOLD_TOGGLE',
-    enabled: newState
+SWITCHES.forEach(({ el, key }) => {
+  const flip = () => {
+    const next = !el.classList.contains('active');
+    paint(el, next);
+    api.storage.local.set({ [key]: next });
+  };
+  el.addEventListener('click', flip);
+  el.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); }
   });
 });
