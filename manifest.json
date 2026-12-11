@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "PageHold",
-  "version": "1.3.0",
-  "description": "Browse without the chaos. Holds pages until fully loaded—no shifts, no jumps.",
+  "version": "1.4.0",
+  "description": "Browse without the chaos. Holds pages until loaded and blocks taps that land on content that just moved.",
   "permissions": ["storage"],
   "host_permissions": ["<all_urls>"],
   "content_scripts": [
@@ -13,10 +13,8 @@
       "all_frames": false
     }
   ],
-  "background": {
-    "service_worker": "background.js"
-  },
   "action": {
+    "default_title": "PageHold",
     "default_popup": "popup/popup.html",
     "default_icon": {
       "16": "icons/icon16.png",
@@ -28,5 +26,17 @@
     "16": "icons/icon16.png",
     "48": "icons/icon48.png",
     "128": "icons/icon128.png"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "pagehold@dtdm.us",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    },
+    "gecko_android": {
+      "strict_min_version": "142.0"
+    }
   }
 }

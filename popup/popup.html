@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PageHold</title>
   <style>
+    @media (max-width: 480px) {
+      body { width: 100%; }
+    }
     * {
       margin: 0;
       padding: 0;
@@ -13,6 +16,7 @@
 
     body {
       width: 320px;
+      max-width: 100%;
       padding: 20px;
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       background: #f5f2eb;
@@ -146,14 +150,23 @@
   <div class="toggle-section">
     <div class="toggle-row">
       <span class="toggle-label">Enable PageHold</span>
-      <div class="toggle-switch active" id="toggle">
+      <div class="toggle-switch active" id="toggle" role="switch" aria-checked="true" tabindex="0">
+        <div class="toggle-knob"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toggle-section">
+    <div class="toggle-row">
+      <span class="toggle-label">Tap guard</span>
+      <div class="toggle-switch active" id="guard-toggle" role="switch" aria-checked="true" tabindex="0">
         <div class="toggle-knob"></div>
       </div>
     </div>
   </div>
 
   <div class="info">
-    PageHold prevents layout shifts by holding pages behind a loading screen until fully ready. Toggle off to disable on all sites.
+    PageHold holds pages behind a loading screen until ready, and the tap guard blocks a click or tap that lands where content just moved. Changes apply to all sites.
   </div>
 
   <div class="stats">
